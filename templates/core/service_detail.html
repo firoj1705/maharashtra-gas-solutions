@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="{% url 'home' %}">Home</a> <span>/</span>
+      <a href="{% url 'services' %}">Products &amp; Services</a> <span>/</span>
+      <span aria-current="page">{{ service.title }}</span>
+    </nav>
+    <p class="eyebrow"><span aria-hidden="true">{{ service.icon }}</span> Service</p>
+    <h1>{{ service.title }}</h1>
+    <p class="page-head__lead">{{ service.summary }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap prose-grid">
+    <div class="prose">
+      <h2>Scope of work</h2>
+      <ul class="ticks ticks--lg">
+        {% for p in service.points %}<li>{{ p }}</li>{% endfor %}
+      </ul>
+
+      <h2>What you receive</h2>
+      <p>
+        Every job is handed over with the paperwork behind it — drawings and
+        calculations, material test certificates where applicable, pressure and leak
+        test records, and a commissioning report. Where Third Party Inspection is part
+        of the scope, the inspection dossier and certificate are issued against PNGRB
+        standards.
+      </p>
+
+      <h2>Talk it through</h2>
+      <p>
+        Share your site details, the fuel you use today and the capacity you need, and
+        we will come back with a scope and a price. Site surveys across Pune, Sangli,
+        Kolhapur, Satara and the wider region.
+      </p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="{% url 'contact' %}?service={{ service.slug }}">Enquire about this service</a>
+        <a class="btn btn--outline" href="tel:{{ company.phone_link }}">Call {{ company.phone_display }}</a>
+      </div>
+    </div>
+
+    <aside class="sidecard">
+      <h3>Other services</h3>
+      <ul class="sidelist">
+        {% for o in others %}
+        <li><a href="{% url 'service_detail' o.slug %}"><span aria-hidden="true">{{ o.icon }}</span> {{ o.title }}</a></li>
+        {% endfor %}
+      </ul>
+      <div class="sidecard__contact">
+        <strong>{{ company.contact_person }}</strong>
+        <a href="tel:{{ company.phone_link }}">{{ company.phone_display }}</a>
+        <a href="mailto:{{ company.email }}">{{ company.email }}</a>
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock %}

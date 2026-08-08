@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">Contact</p>
+    <h1>Tell us about your requirement</h1>
+    <p class="page-head__lead">Site surveys, engineering and priced proposals across Maharashtra.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap contact-grid">
+    <div class="contact-form-card">
+      <h2>Enquiry form</h2>
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+          <div class="alert alert--error">{{ form.non_field_errors }}</div>
+        {% endif %}
+
+        <div class="field-row">
+          <div class="field">
+            <label for="{{ form.name.id_for_label }}">{{ form.name.label }} <span class="req">*</span></label>
+            {{ form.name }}
+            {% for e in form.name.errors %}<p class="field__error">{{ e }}</p>{% endfor %}
+          </div>
+          <div class="field">
+            <label for="{{ form.company.id_for_label }}">{{ form.company.label }}</label>
+            {{ form.company }}
+            {% for e in form.company.errors %}<p class="field__error">{{ e }}</p>{% endfor %}
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="{{ form.email.id_for_label }}">{{ form.email.label }} <span class="req">*</span></label>
+            {{ form.email }}
+            {% for e in form.email.errors %}<p class="field__error">{{ e }}</p>{% endfor %}
+          </div>
+          <div class="field">
+            <label for="{{ form.phone.id_for_label }}">{{ form.phone.label }} <span class="req">*</span></label>
+            {{ form.phone }}
+            {% for e in form.phone.errors %}<p class="field__error">{{ e }}</p>{% endfor %}
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="{{ form.city.id_for_label }}">{{ form.city.label }}</label>
+            {{ form.city }}
+            {% for e in form.city.errors %}<p class="field__error">{{ e }}</p>{% endfor %}
+          </div>
+          <div class="field">
+            <label for="{{ form.service.id_for_label }}">{{ form.service.label }}</label>
+            {{ form.service }}
+            {% for e in form.service.errors %}<p class="field__error">{{ e }}</p>{% endfor %}
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="{{ form.message.id_for_label }}">{{ form.message.label }} <span class="req">*</span></label>
+          {{ form.message }}
+          {% for e in form.message.errors %}<p class="field__error">{{ e }}</p>{% endfor %}
+        </div>
+
+        <button type="submit" class="btn btn--primary btn--block">Submit enquiry</button>
+        <p class="form-note">We use your details only to respond to this enquiry.</p>
+      </form>
+    </div>
+
+    <aside class="contact-info">
+      <div class="info-card">
+        <h3>Speak to us</h3>
+        <p class="info-card__person">{{ company.contact_person }}</p>
+        <ul class="info-list">
+          <li><span aria-hidden="true">☎</span> <a href="tel:{{ company.phone_link }}">{{ company.phone_display }}</a></li>
+          <li><span aria-hidden="true">✉</span> <a href="mailto:{{ company.email }}">{{ company.email }}</a></li>
+          <li><span aria-hidden="true">💬</span> <a href="https://wa.me/{{ company.whatsapp_link }}" target="_blank" rel="noopener">WhatsApp us</a></li>
+        </ul>
+      </div>
+
+      <div class="info-card">
+        <h3>Registered Office</h3>
+        <p>{{ company.office_address }}</p>
+        <a class="link" href="https://www.google.com/maps/search/?api=1&query={{ company.office_address|urlencode }}" target="_blank" rel="noopener">Open in Maps →</a>
+      </div>
+
+      <div class="info-card">
+        <h3>Works</h3>
+        <p>{{ company.works_address }}</p>
+        <a class="link" href="https://www.google.com/maps/search/?api=1&query={{ company.works_address|urlencode }}" target="_blank" rel="noopener">Open in Maps →</a>
+      </div>
+
+      <div class="info-card info-card--reg">
+        <h3>Registrations</h3>
+        <p>GSTIN: <strong>{{ company.gstin }}</strong><br>
+           Udyam: <strong>{{ company.udyam }}</strong></p>
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock %}

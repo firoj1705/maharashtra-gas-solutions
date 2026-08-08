@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ company.name }} — LPG & PNG Pipeline EPC Contractor, Pune{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="wrap hero__inner">
+    <div class="hero__copy">
+      <p class="eyebrow">EPC · Gas Storage &amp; Pipeline Services</p>
+      <h1>Gas installations engineered, built and certified end&nbsp;to&nbsp;end.</h1>
+      <p class="hero__lead">
+        {{ company.name }} designs and executes LPG and natural gas systems for industry,
+        hospitality and institutions — from piping design and off-take manifolds to
+        vaporization units, regulating stations, leak detection and TPI certification
+        as per PNGRB standards.
+      </p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="{% url 'contact' %}">Request a site survey</a>
+        <a class="btn btn--outline" href="{% url 'services' %}">Explore our services</a>
+      </div>
+      <ul class="hero__badges">
+        <li><span>IS 6044</span> compliant manifolds</li>
+        <li><span>PNGRB</span> standard TPI</li>
+        <li><span>Own works</span> at Sangli</li>
+      </ul>
+    </div>
+
+    <div class="hero__panel">
+      <div class="molecule-card">
+        <h2>What we handle</h2>
+        <ul class="molecule-card__list">
+          <li><span class="chem">CH₄</span> Piped Natural Gas networks</li>
+          <li><span class="chem">C₃H₈</span> LPG pipelines &amp; manifolds</li>
+          <li><span class="chem">C₄H₁₀</span> Vaporization &amp; regulation</li>
+        </ul>
+        <div class="molecule-card__foot">
+          <strong>{{ company.contact_person }}</strong>
+          <a href="tel:{{ company.phone_link }}">{{ company.phone_display }}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="wrap stats__grid">
+    <div class="stat"><span class="stat__num">9</span><span class="stat__label">Product &amp; service lines</span></div>
+    <div class="stat"><span class="stat__num">2</span><span class="stat__label">Locations — Pune office, Sangli works</span></div>
+    <div class="stat"><span class="stat__num">IS&nbsp;6044</span><span class="stat__label">Manifold design code</span></div>
+    <div class="stat"><span class="stat__num">PNGRB</span><span class="stat__label">Inspection &amp; certification basis</span></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow">Products &amp; Services</p>
+      <h2>Everything a gas installation needs, under one contract</h2>
+      <p class="section__lead">Pick a service to see the scope we deliver, the codes we work to and the documentation you receive.</p>
+    </div>
+
+    <div class="card-grid">
+      {% for s in services %}
+      <a class="card" href="{% url 'service_detail' s.slug %}">
+        <span class="card__icon" aria-hidden="true">{{ s.icon }}</span>
+        <h3 class="card__title">{{ s.title }}</h3>
+        <p class="card__text">{{ s.summary }}</p>
+        <span class="card__link">Read more →</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow">Why MGS</p>
+      <h2>Built right, tested properly, documented fully</h2>
+    </div>
+    <div class="feature-grid">
+      {% for f in strengths %}
+      <div class="feature">
+        <span class="feature__icon" aria-hidden="true">{{ f.icon }}</span>
+        <h3>{{ f.title }}</h3>
+        <p>{{ f.text }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow">Sectors we serve</p>
+      <h2>From a single kitchen bank to a full plant network</h2>
+    </div>
+    <ul class="chip-grid">
+      {% for s in sectors %}
+      <li class="chip"><span aria-hidden="true">{{ s.icon }}</span>{{ s.name }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="wrap locations">
+    <div class="location-card">
+      <h3>Registered Office</h3>
+      <p>{{ company.office_address }}</p>
+      <a class="link" href="https://www.google.com/maps/search/?api=1&query={{ company.office_address|urlencode }}" target="_blank" rel="noopener">View on map →</a>
+    </div>
+    <div class="location-card">
+      <h3>Works</h3>
+      <p>{{ company.works_address }}</p>
+      <a class="link" href="https://www.google.com/maps/search/?api=1&query={{ company.works_address|urlencode }}" target="_blank" rel="noopener">View on map →</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

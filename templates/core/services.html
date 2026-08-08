@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">Products &amp; Services</p>
+    <h1>Nine service lines covering the whole gas installation</h1>
+    <p class="page-head__lead">Engineering, supply, fabrication, erection, testing, commissioning and certification.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="service-list">
+      {% for s in services %}
+      <article class="service-row" id="{{ s.slug }}">
+        <div class="service-row__head">
+          <span class="service-row__icon" aria-hidden="true">{{ s.icon }}</span>
+          <div>
+            <h2><a href="{% url 'service_detail' s.slug %}">{{ s.title }}</a></h2>
+            <p>{{ s.summary }}</p>
+          </div>
+        </div>
+        <ul class="ticks">
+          {% for p in s.points %}<li>{{ p }}</li>{% endfor %}
+        </ul>
+        <div class="service-row__actions">
+          <a class="link" href="{% url 'service_detail' s.slug %}">Full scope →</a>
+          <a class="link link--muted" href="{% url 'contact' %}?service={{ s.slug }}">Enquire about this →</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow">How a project runs</p>
+      <h2>Survey to handover, in six stages</h2>
+    </div>
+    <ol class="steps">
+      {% for p in process %}
+      <li class="step">
+        <span class="step__num">{{ p.step }}</span>
+        <h3>{{ p.title }}</h3>
+        <p>{{ p.text }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">About Us</p>
+    <h1>An EPC team for gas storage and pipeline work</h1>
+    <p class="page-head__lead">{{ company.name }} — {{ company.name_marathi }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap prose-grid">
+    <div class="prose">
+      <h2>Who we are</h2>
+      <p>
+        {{ company.name }} is an EPC contractor for gas storage and pipeline services,
+        operating from Pune with a fabrication works at Sangli. We take a gas
+        installation from the first site survey through engineering, fabrication,
+        erection, testing and commissioning — and hand it over with the drawings and
+        test records that an audit will ask for.
+      </p>
+      <p>
+        Our work covers both liquefied petroleum gas and piped natural gas: off-take
+        manifolds to IS 6044, LPG and PNG distribution piping, vaporization units,
+        high and low pressure regulating stations, fuel conversion of oil and
+        solid-fuel fired equipment, fixed gas leak detection, and Third Party
+        Inspection to PNGRB standards.
+      </p>
+
+      <h2>How we work</h2>
+      <p>
+        One team stays accountable for the whole scope. Engineering is done before
+        procurement, so line sizes, pressure drops and safety devices are settled on
+        paper first. Fabrication of manifolds and skids happens at our own works,
+        which keeps quality checks and schedule within our control. On site, work runs
+        on permits with trained welders and calibrated instruments, and nothing is
+        commissioned until pressure and soundness tests are recorded and signed off.
+      </p>
+
+      <h2>Codes and compliance</h2>
+      <p>
+        Installations are engineered to Indian Standard IS 6044 for LPG cylinder
+        manifolds and storage, and inspected and certified against PNGRB standards
+        with OISD good practice for pipeline and utility work. Statutory drawing and
+        approval support is part of the scope where required.
+      </p>
+    </div>
+
+    <aside class="sidecard">
+      <h3>Company details</h3>
+      <dl class="deflist">
+        <dt>Name</dt><dd>{{ company.name }}</dd>
+        <dt>Business</dt><dd>{{ company.tagline }}</dd>
+        <dt>GSTIN</dt><dd>{{ company.gstin }}</dd>
+        <dt>Udyam Reg.</dt><dd>{{ company.udyam }}</dd>
+        <dt>Contact</dt><dd>{{ company.contact_person }}</dd>
+        <dt>Phone</dt><dd><a href="tel:{{ company.phone_link }}">{{ company.phone_display }}</a></dd>
+        <dt>Email</dt><dd><a href="mailto:{{ company.email }}">{{ company.email }}</a></dd>
+        <dt>Office</dt><dd>{{ company.office_address }}</dd>
+        <dt>Works</dt><dd>{{ company.works_address }}</dd>
+      </dl>
+      <a class="btn btn--primary btn--block" href="{% url 'contact' %}">Send an enquiry</a>
+    </aside>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow">Our strengths</p>
+      <h2>What clients get from working with us</h2>
+    </div>
+    <div class="feature-grid">
+      {% for f in strengths %}
+      <div class="feature">
+        <span class="feature__icon" aria-hidden="true">{{ f.icon }}</span>
+        <h3>{{ f.title }}</h3>
+        <p>{{ f.text }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow">Sectors</p>
+      <h2>Where our systems run</h2>
+    </div>
+    <ul class="chip-grid">
+      {% for s in sectors %}
+      <li class="chip"><span aria-hidden="true">{{ s.icon }}</span>{{ s.name }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endblock %}
