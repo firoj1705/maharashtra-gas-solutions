@@ -1,10 +1,11 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block content %}
 <section class="page-head">
   <div class="wrap">
-    <p class="eyebrow">About Us</p>
-    <h1>An EPC team for gas storage and pipeline work</h1>
+    <p class="eyebrow">About Us · Estd. {{ company.estd }}</p>
+    <h1>Gas systems &amp; pipeline installation experts</h1>
     <p class="page-head__lead">{{ company.name }} — {{ company.name_marathi }}</p>
   </div>
 </section>
@@ -12,50 +13,51 @@
 <section class="section">
   <div class="wrap prose-grid">
     <div class="prose">
+      <div class="about-brand-banner">
+        <img src="{% static 'img/new-logo.png' %}" alt="{{ company.name }} logo" class="about-logo">
+        <div>
+          <h3>{{ company.name }}</h3>
+          <p>{{ company.tagline }} · Estd. {{ company.estd }}</p>
+          <p class="about-banner-sub">{{ company.subtagline }}</p>
+        </div>
+      </div>
+
       <h2>Who we are</h2>
       <p>
-        {{ company.name }} is an EPC contractor for gas storage and pipeline services,
-        operating from Pune with a fabrication works at Sangli. We take a gas
-        installation from the first site survey through engineering, fabrication,
-        erection, testing and commissioning — and hand it over with the drawings and
-        test records that an audit will ask for.
+        {{ company.about_short }} Operating from Pune with a fabrication works at Sangli,
+        we support clients across Western Maharashtra with end-to-end engineering, supply,
+        fabrication, erection, testing and commissioning.
       </p>
       <p>
-        Our work covers both liquefied petroleum gas and piped natural gas: off-take
-        manifolds to IS 6044, LPG and PNG distribution piping, vaporization units,
-        high and low pressure regulating stations, fuel conversion of oil and
-        solid-fuel fired equipment, fixed gas leak detection, and Third Party
-        Inspection to PNGRB standards.
+        We have a <strong>joint IP vendorship</strong> with <strong>HPOIL GAS (CGD) Kolhapur</strong>
+        and <strong>Bharat Petroleum Corp Ltd. (CGD) Sangli</strong>, and execute projects
+        involving leading gas brands including <strong>SUPERGAS</strong>, BPCL and HPOIL.
       </p>
 
-      <h2>How we work</h2>
+      <h2>What sets our execution apart</h2>
       <p>
-        One team stays accountable for the whole scope. Engineering is done before
-        procurement, so line sizes, pressure drops and safety devices are settled on
-        paper first. Fabrication of manifolds and skids happens at our own works,
-        which keeps quality checks and schedule within our control. On site, work runs
-        on permits with trained welders and calibrated instruments, and nothing is
-        commissioned until pressure and soundness tests are recorded and signed off.
+        Every project is backed by WPS/PQR qualified welders, ready Jindal pipe inventory,
+        certified pipe fittings, calibrated pressure gauges and systems, and a tie-up with an
+        authorised leak testing agency. We strictly follow Indian Standards guidelines
+        (<strong>IS 6044</strong> and <strong>PNGRB</strong>).
       </p>
 
-      <h2>Codes and compliance</h2>
-      <p>
-        Installations are engineered to Indian Standard IS 6044 for LPG cylinder
-        manifolds and storage, and inspected and certified against PNGRB standards
-        with OISD good practice for pipeline and utility work. Statutory drawing and
-        approval support is part of the scope where required.
-      </p>
+      <div class="photo-feature">
+        <img src="{% static 'img/projects/supergas-partner-station.jpg' %}" alt="SUPERGAS energy partner installation and safety signage">
+        <p class="photo-feature__cap">Safety-compliant LPG station built with statutory signage and partner standards.</p>
+      </div>
     </div>
 
     <aside class="sidecard">
       <h3>Company details</h3>
       <dl class="deflist">
         <dt>Name</dt><dd>{{ company.name }}</dd>
-        <dt>Business</dt><dd>{{ company.tagline }}</dd>
+        <dt>Established</dt><dd>{{ company.estd }}</dd>
         <dt>GSTIN</dt><dd>{{ company.gstin }}</dd>
-        <dt>Udyam Reg.</dt><dd>{{ company.udyam }}</dd>
-        <dt>Contact</dt><dd>{{ company.contact_person }}</dd>
-        <dt>Phone</dt><dd><a href="tel:{{ company.phone_link }}">{{ company.phone_display }}</a></dd>
+        <dt>Udyam Aadhar (UAN)</dt><dd>{{ company.udyam }}</dd>
+        <dt>Shop Act (SAL)</dt><dd>{{ company.shop_act }}</dd>
+        <dt>Mobile 1</dt><dd><a href="tel:{{ company.phone_link }}">{{ company.phone_display }}</a></dd>
+        <dt>Mobile 2</dt><dd><a href="tel:{{ company.phone_secondary_link }}">{{ company.phone_secondary_display }}</a></dd>
         <dt>Email</dt><dd><a href="mailto:{{ company.email }}">{{ company.email }}</a></dd>
         <dt>Office</dt><dd>{{ company.office_address }}</dd>
         <dt>Works</dt><dd>{{ company.works_address }}</dd>
@@ -68,8 +70,26 @@
 <section class="section section--alt">
   <div class="wrap">
     <div class="section__head">
-      <p class="eyebrow">Our strengths</p>
-      <h2>What clients get from working with us</h2>
+      <p class="eyebrow">Partners &amp; Advantages</p>
+      <h2>Our gas company partners</h2>
+    </div>
+    <div class="partners-grid partners-grid--light">
+      {% for p in partners %}
+      <div class="partner-card partner-card--light">
+        <span class="partner-card__badge">{{ p.badge }} · {{ p.tag }}</span>
+        <strong class="partner-card__name">{{ p.name }}</strong>
+        <span class="partner-card__role">{{ p.role }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow">Our Strengths</p>
+      <h2>Why clients choose working with us</h2>
     </div>
     <div class="feature-grid">
       {% for f in strengths %}
@@ -83,7 +103,7 @@
   </div>
 </section>
 
-<section class="section">
+<section class="section section--alt">
   <div class="wrap">
     <div class="section__head">
       <p class="eyebrow">Sectors</p>

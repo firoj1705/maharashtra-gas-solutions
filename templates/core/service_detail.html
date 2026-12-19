@@ -1,11 +1,12 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block content %}
 <section class="page-head">
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb">
       <a href="{% url 'home' %}">Home</a> <span>/</span>
-      <a href="{% url 'services' %}">Products &amp; Services</a> <span>/</span>
+      <a href="{% url 'services' %}">Services</a> <span>/</span>
       <span aria-current="page">{{ service.title }}</span>
     </nav>
     <p class="eyebrow"><span aria-hidden="true">{{ service.icon }}</span> Service</p>
@@ -17,6 +18,12 @@
 <section class="section">
   <div class="wrap prose-grid">
     <div class="prose">
+      {% if service.photo %}
+      <div class="photo-feature">
+        <img src="{% static service.photo %}" alt="{{ service.title }}">
+      </div>
+      {% endif %}
+
       <h2>Scope of work</h2>
       <ul class="ticks ticks--lg">
         {% for p in service.points %}<li>{{ p }}</li>{% endfor %}
@@ -24,18 +31,16 @@
 
       <h2>What you receive</h2>
       <p>
-        Every job is handed over with the paperwork behind it — drawings and
-        calculations, material test certificates where applicable, pressure and leak
-        test records, and a commissioning report. Where Third Party Inspection is part
-        of the scope, the inspection dossier and certificate are issued against PNGRB
-        standards.
+        Every job is executed with WPS/PQR qualified welders, Jindal pipes, certified fittings
+        and calibrated gauges. Handover includes drawings, material certificates, pressure and
+        authorised leak test reports, and Third Party Inspection certification under PNGRB
+        guidelines wherever required.
       </p>
 
       <h2>Talk it through</h2>
       <p>
-        Share your site details, the fuel you use today and the capacity you need, and
-        we will come back with a scope and a price. Site surveys across Pune, Sangli,
-        Kolhapur, Satara and the wider region.
+        Share your site details, the fuel you use today and the capacity you need — get direct
+        owner communication, faster response and a competitive quote.
       </p>
       <div class="hero__actions">
         <a class="btn btn--primary" href="{% url 'contact' %}?service={{ service.slug }}">Enquire about this service</a>
@@ -51,8 +56,9 @@
         {% endfor %}
       </ul>
       <div class="sidecard__contact">
-        <strong>{{ company.contact_person }}</strong>
+        <strong>Contact Us</strong>
         <a href="tel:{{ company.phone_link }}">{{ company.phone_display }}</a>
+        <a href="tel:{{ company.phone_secondary_link }}">{{ company.phone_secondary_display }}</a>
         <a href="mailto:{{ company.email }}">{{ company.email }}</a>
       </div>
     </aside>

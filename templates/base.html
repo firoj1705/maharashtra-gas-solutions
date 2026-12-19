@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}{{ page_title }} | {{ company.name }}{% endblock %}</title>
-  <meta name="description" content="{% block description %}{{ company.name }} — {{ company.tagline }}. LPG & PNG pipelines, off-take manifolds (IS 6044), vaporization units, pressure regulating stations, fuel conversion, gas leak detection and TPI certification as per PNGRB standards. Pune & Sangli, Maharashtra.{% endblock %}">
+  <meta name="description" content="{% block description %}{{ company.name }} — {{ company.tagline }}. {{ company.about_short }} Joint IP vendorship with HPOIL GAS (CGD Kolhapur) &amp; BPCL (CGD Sangli). SUPERGAS partner.{% endblock %}">
   <meta name="theme-color" content="#16357a">
-  <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
+  <link rel="icon" href="{% static 'img/favicon.png' %}" type="image/png">
   <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
@@ -16,20 +16,23 @@
   <div class="wrap topbar__inner">
     <span class="topbar__item">GSTIN: {{ company.gstin }}</span>
     <span class="topbar__sep">•</span>
-    <span class="topbar__item">{{ company.udyam }}</span>
+    <span class="topbar__item">UAN: {{ company.udyam }}</span>
+    <span class="topbar__sep">•</span>
+    <span class="topbar__item">SAL: {{ company.shop_act }}</span>
     <span class="topbar__spacer"></span>
     <a class="topbar__item" href="tel:{{ company.phone_link }}">☎ {{ company.phone_display }}</a>
-    <a class="topbar__item" href="mailto:{{ company.email }}">✉ {{ company.email }}</a>
+    <span class="topbar__sep">/</span>
+    <a class="topbar__item" href="tel:{{ company.phone_secondary_link }}">{{ company.phone_secondary_display }}</a>
   </div>
 </div>
 
 <header class="site-header">
   <div class="wrap site-header__inner">
     <a class="brand" href="{% url 'home' %}">
-      <img class="brand__logo" src="{% static 'img/logo.svg' %}" alt="{{ company.name }} logo" width="54" height="54">
+      <img class="brand__logo" src="{% static 'img/logo-mark.png' %}" alt="{{ company.name }} logo" width="58" height="58">
       <span class="brand__text">
         <span class="brand__name">Maharashtra Gas <strong>Solutions</strong></span>
-        <span class="brand__tag">{{ company.tagline }}</span>
+        <span class="brand__tag">{{ company.tagline }} · Estd. {{ company.estd }}</span>
       </span>
     </a>
 
@@ -39,7 +42,8 @@
     <nav class="nav" aria-label="Main navigation">
       <a href="{% url 'home' %}" class="{% if request.resolver_match.url_name == 'home' %}is-active{% endif %}">Home</a>
       <a href="{% url 'about' %}" class="{% if request.resolver_match.url_name == 'about' %}is-active{% endif %}">About</a>
-      <a href="{% url 'services' %}" class="{% if request.resolver_match.url_name == 'services' or request.resolver_match.url_name == 'service_detail' %}is-active{% endif %}">Products &amp; Services</a>
+      <a href="{% url 'services' %}" class="{% if request.resolver_match.url_name == 'services' or request.resolver_match.url_name == 'service_detail' %}is-active{% endif %}">Services</a>
+      <a href="{% url 'projects' %}" class="{% if request.resolver_match.url_name == 'projects' %}is-active{% endif %}">Projects</a>
       <a href="{% url 'contact' %}" class="{% if request.resolver_match.url_name == 'contact' %}is-active{% endif %}">Contact</a>
       <a href="{% url 'contact' %}" class="btn btn--sm btn--primary nav__cta">Get a Quote</a>
     </nav>
@@ -61,8 +65,8 @@
 <section class="cta-strip">
   <div class="wrap cta-strip__inner">
     <div>
-      <h2>Planning a gas installation or a fuel conversion?</h2>
-      <p>Talk to {{ company.contact_person }} — site survey, engineering and a priced scope.</p>
+      <h2>Planning an LPG gas bank, PNG pipeline or fuel conversion?</h2>
+      <p>Direct communication with the owner — faster response, flexible execution and Indian Standards compliance.</p>
     </div>
     <div class="cta-strip__actions">
       <a class="btn btn--light" href="tel:{{ company.phone_link }}">Call {{ company.phone_display }}</a>
@@ -75,19 +79,24 @@
   <div class="wrap site-footer__grid">
     <div class="footer-col">
       <div class="brand brand--footer">
-        <img class="brand__logo" src="{% static 'img/logo.svg' %}" alt="" width="46" height="46">
+        <img class="brand__logo brand__logo--full" src="{% static 'img/new-logo.png' %}" alt="{{ company.name }}" width="96" height="106">
         <span class="brand__text">
           <span class="brand__name">Maharashtra Gas <strong>Solutions</strong></span>
           <span class="brand__tag">{{ company.name_marathi }}</span>
         </span>
       </div>
-      <p class="footer-about">{{ company.tagline }}. Design, supply, erection, testing and commissioning of LPG and natural gas installations across Maharashtra.</p>
-      <p class="footer-reg">GSTIN: {{ company.gstin }}<br>{{ company.udyam }}</p>
+      <p class="footer-about">{{ company.about_short }}</p>
+      <p class="footer-reg">
+        GSTIN: {{ company.gstin }}<br>
+        Udyam Aadhar (UAN): {{ company.udyam }}<br>
+        Shop Act (SAL): {{ company.shop_act }}
+      </p>
     </div>
 
     <div class="footer-col">
-      <h3>Services</h3>
+      <h3>Services &amp; Links</h3>
       <ul class="footer-links">
+        <li><a href="{% url 'projects' %}">Executed Projects (Western Maharashtra)</a></li>
         {% for s in nav_services %}
           <li><a href="{% url 'service_detail' s.slug %}">{{ s.title }}</a></li>
         {% endfor %}
@@ -97,15 +106,16 @@
     <div class="footer-col">
       <h3>Reach Us</h3>
       <p class="footer-contact">
-        <strong>{{ company.contact_person }}</strong><br>
+        <strong>Phone &amp; Email</strong><br>
         <a href="tel:{{ company.phone_link }}">{{ company.phone_display }}</a><br>
+        <a href="tel:{{ company.phone_secondary_link }}">{{ company.phone_secondary_display }}</a><br>
         <a href="mailto:{{ company.email }}">{{ company.email }}</a>
       </p>
       <p class="footer-contact">
-        <strong>Office</strong><br>{{ company.office_address }}
+        <strong>Office (Pune)</strong><br>{{ company.office_address }}
       </p>
       <p class="footer-contact">
-        <strong>Works</strong><br>{{ company.works_address }}
+        <strong>Works (Sangli)</strong><br>{{ company.works_address }}
       </p>
     </div>
   </div>

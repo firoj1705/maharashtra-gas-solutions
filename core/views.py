@@ -4,7 +4,18 @@ from django.core.mail import send_mail
 from django.http import Http404
 from django.shortcuts import redirect, render
 
-from core.company import PROCESS, SECTORS, SERVICES, SERVICES_BY_SLUG, STRENGTHS
+from core.company import (
+    ADVANTAGES,
+    EXECUTED_PROJECTS,
+    GALLERY,
+    PARTNERS,
+    PROCESS,
+    SECTORS,
+    SERVICES,
+    SERVICES_BY_SLUG,
+    SOLUTIONS,
+    STRENGTHS,
+)
 from core.forms import EnquiryForm
 
 
@@ -13,10 +24,15 @@ def home(request):
         request,
         "core/home.html",
         {
+            "partners": PARTNERS,
+            "solutions": SOLUTIONS,
+            "advantages": ADVANTAGES,
             "services": SERVICES,
+            "executed_projects": EXECUTED_PROJECTS,
+            "gallery": GALLERY[:6],
             "sectors": SECTORS,
             "strengths": STRENGTHS,
-            "page_title": "EPC - Gas Storage & Pipeline Services",
+            "page_title": "LPG & PNG Pipeline EPC Contractor, Pune",
         },
     )
 
@@ -25,7 +41,13 @@ def about(request):
     return render(
         request,
         "core/about.html",
-        {"strengths": STRENGTHS, "sectors": SECTORS, "page_title": "About Us"},
+        {
+            "partners": PARTNERS,
+            "advantages": ADVANTAGES,
+            "strengths": STRENGTHS,
+            "sectors": SECTORS,
+            "page_title": "About Us",
+        },
     )
 
 
@@ -33,7 +55,26 @@ def services(request):
     return render(
         request,
         "core/services.html",
-        {"services": SERVICES, "process": PROCESS, "page_title": "Products & Services"},
+        {
+            "solutions": SOLUTIONS,
+            "advantages": ADVANTAGES,
+            "services": SERVICES,
+            "process": PROCESS,
+            "page_title": "Products & Services",
+        },
+    )
+
+
+def projects(request):
+    return render(
+        request,
+        "core/projects.html",
+        {
+            "executed_projects": EXECUTED_PROJECTS,
+            "gallery": GALLERY,
+            "partners": PARTNERS,
+            "page_title": "Executed Projects",
+        },
     )
 
 

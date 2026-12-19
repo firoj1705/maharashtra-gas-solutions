@@ -4,13 +4,35 @@
 <section class="page-head">
   <div class="wrap">
     <p class="eyebrow">Products &amp; Services</p>
-    <h1>Nine service lines covering the whole gas installation</h1>
-    <p class="page-head__lead">Engineering, supply, fabrication, erection, testing, commissioning and certification.</p>
+    <h1>Gas infrastructure solutions engineered to IS 6044 &amp; PNGRB</h1>
+    <p class="page-head__lead">Fuel conversion, second-stage gas trains, internal pipelines, third-party inspection and gas storage systems.</p>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow">Core Solutions</p>
+      <h2>Solutions we provide</h2>
+    </div>
+    <div class="solutions-grid">
+      {% for sol in solutions %}
+      <div class="solution-card">
+        <span class="solution-card__icon" aria-hidden="true">{{ sol.icon }}</span>
+        <h3>{{ sol.title }}</h3>
+        <p>{{ sol.text }}</p>
+      </div>
+      {% endfor %}
+    </div>
   </div>
 </section>
 
 <section class="section">
   <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow">Detailed Scope</p>
+      <h2>All service lines</h2>
+    </div>
     <div class="service-list">
       {% for s in services %}
       <article class="service-row" id="{{ s.slug }}">
@@ -35,6 +57,24 @@
 </section>
 
 <section class="section section--alt">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow">Our Advantages</p>
+      <h2>Backed by certified materials &amp; testing</h2>
+    </div>
+    <div class="adv-grid">
+      {% for a in advantages %}
+      <div class="adv-card">
+        <span class="adv-card__icon" aria-hidden="true">{{ a.icon }}</span>
+        <h3>{{ a.title }}</h3>
+        <p>{{ a.text }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
   <div class="wrap">
     <div class="section__head">
       <p class="eyebrow">How a project runs</p>

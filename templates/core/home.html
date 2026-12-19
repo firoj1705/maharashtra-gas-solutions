@@ -1,54 +1,153 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}{{ company.name }} — LPG & PNG Pipeline EPC Contractor, Pune{% endblock %}
+{% block title %}{{ company.name }} — LPG &amp; PNG Pipeline Installation, Pune{% endblock %}
 
 {% block content %}
 <section class="hero">
   <div class="wrap hero__inner">
     <div class="hero__copy">
-      <p class="eyebrow">EPC · Gas Storage &amp; Pipeline Services</p>
-      <h1>Gas installations engineered, built and certified end&nbsp;to&nbsp;end.</h1>
+      <p class="eyebrow">Estd. {{ company.estd }} · {{ company.tagline }}</p>
+      <h1>Reliable LPG &amp; PNG gas infrastructure built to Indian Standards.</h1>
       <p class="hero__lead">
-        {{ company.name }} designs and executes LPG and natural gas systems for industry,
-        hospitality and institutions — from piping design and off-take manifolds to
-        vaporization units, regulating stations, leak detection and TPI certification
-        as per PNGRB standards.
+        {{ company.about_short }} Joint IP vendorship with <strong>HPOIL GAS (CGD Kolhapur)</strong>
+        and <strong>Bharat Petroleum Corp Ltd. (CGD Sangli)</strong>, working with leading gas brands
+        including <strong>SUPERGAS</strong>.
       </p>
       <div class="hero__actions">
         <a class="btn btn--primary" href="{% url 'contact' %}">Request a site survey</a>
-        <a class="btn btn--outline" href="{% url 'services' %}">Explore our services</a>
+        <a class="btn btn--outline" href="{% url 'projects' %}">View executed projects</a>
       </div>
       <ul class="hero__badges">
-        <li><span>IS 6044</span> compliant manifolds</li>
-        <li><span>PNGRB</span> standard TPI</li>
-        <li><span>Own works</span> at Sangli</li>
+        <li><span>IS 6044</span> Gas storage &amp; manifolds</li>
+        <li><span>PNGRB</span> Inspection &amp; certification</li>
+        <li><span>WPS / PQR</span> Qualified welders</li>
       </ul>
     </div>
 
-    <div class="hero__panel">
-      <div class="molecule-card">
-        <h2>What we handle</h2>
-        <ul class="molecule-card__list">
-          <li><span class="chem">CH₄</span> Piped Natural Gas networks</li>
-          <li><span class="chem">C₃H₈</span> LPG pipelines &amp; manifolds</li>
-          <li><span class="chem">C₄H₁₀</span> Vaporization &amp; regulation</li>
-        </ul>
-        <div class="molecule-card__foot">
-          <strong>{{ company.contact_person }}</strong>
-          <a href="tel:{{ company.phone_link }}">{{ company.phone_display }}</a>
-        </div>
-      </div>
+    <div class="hero__visual">
+      <figure class="hero-photo">
+        <img src="{% static 'img/projects/lpg-station-hero.jpg' %}" alt="LPG Gas Bank and manifold installation by Maharashtra Gas Solutions">
+        <figcaption class="hero-photo__cap">
+          <strong>LPG Gas Bank &amp; Vaporizer Station</strong>
+          <span>Installed to IS 6044 &amp; safety norms in Western Maharashtra</span>
+        </figcaption>
+      </figure>
     </div>
   </div>
 </section>
 
-<section class="stats">
-  <div class="wrap stats__grid">
-    <div class="stat"><span class="stat__num">9</span><span class="stat__label">Product &amp; service lines</span></div>
-    <div class="stat"><span class="stat__num">2</span><span class="stat__label">Locations — Pune office, Sangli works</span></div>
-    <div class="stat"><span class="stat__num">IS&nbsp;6044</span><span class="stat__label">Manifold design code</span></div>
-    <div class="stat"><span class="stat__num">PNGRB</span><span class="stat__label">Inspection &amp; certification basis</span></div>
+<section class="partners-bar">
+  <div class="wrap partners-bar__inner">
+    <div class="partners-bar__label">
+      <span class="eyebrow eyebrow--light">Gas Company Partners</span>
+      <strong>Joint IP Vendorship &amp; Energy Partners</strong>
+    </div>
+    <div class="partners-grid">
+      {% for p in partners %}
+      <div class="partner-card">
+        <span class="partner-card__badge">{{ p.badge }} · {{ p.tag }}</span>
+        <strong class="partner-card__name">{{ p.name }}</strong>
+        <span class="partner-card__role">{{ p.role }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow">Solutions We Provide</p>
+      <h2>Complete gas systems for commercial &amp; industrial clients</h2>
+      <p class="section__lead">Engineered, fabricated and commissioned strictly following IS 6044 and PNGRB guidelines.</p>
+    </div>
+    <div class="solutions-grid">
+      {% for sol in solutions %}
+      <div class="solution-card">
+        <span class="solution-card__icon" aria-hidden="true">{{ sol.icon }}</span>
+        <h3>{{ sol.title }}</h3>
+        <p>{{ sol.text }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow">Our Technical Advantages</p>
+      <h2>Quality materials, certified welding &amp; authorised testing</h2>
+    </div>
+    <div class="adv-grid">
+      {% for a in advantages %}
+      <div class="adv-card">
+        <span class="adv-card__icon" aria-hidden="true">{{ a.icon }}</span>
+        <h3>{{ a.title }}</h3>
+        <p>{{ a.text }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow">Executed Projects · Western Maharashtra</p>
+      <h2>Gas-wise delivered installations</h2>
+      <p class="section__lead">Commercial and industrial PNG, LPG and Aerosol Butane projects executed across Pune, Kolhapur, Shiroli, Kagal, Nandani and Jaysingpur.</p>
+    </div>
+
+    <div class="project-groups">
+      {% for group in executed_projects %}
+      <div class="project-group">
+        <div class="project-group__head">
+          <span class="project-badge {{ group.badge_class }}">{{ group.icon }} {{ group.gas }}</span>
+          <h3>{{ group.full_name }}</h3>
+          <span class="project-group__count">{{ group.projects|length }} project{{ group.projects|length|pluralize }}</span>
+        </div>
+        <ul class="project-list">
+          {% for proj in group.projects %}
+          <li>
+            <div>
+              <strong>{{ proj.client }}</strong>
+              <span class="project-loc">📍 {{ proj.location }}</span>
+            </div>
+            <span class="project-scope">{{ proj.scope }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="section__cta">
+      <a class="btn btn--outline" href="{% url 'projects' %}">View all projects &amp; site photos →</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow">Site Gallery</p>
+      <h2>Real work from our completed installations</h2>
+    </div>
+    <div class="gallery-grid">
+      {% for g in gallery %}
+      <figure class="gallery-card">
+        <div class="gallery-card__img">
+          <img src="{% static g.src %}" alt="{{ g.title }}" loading="lazy">
+        </div>
+        <figcaption>
+          <strong>{{ g.title }}</strong>
+          <span>{{ g.caption }}</span>
+        </figcaption>
+      </figure>
+      {% endfor %}
+    </div>
   </div>
 </section>
 
@@ -56,8 +155,7 @@
   <div class="wrap">
     <div class="section__head">
       <p class="eyebrow">Products &amp; Services</p>
-      <h2>Everything a gas installation needs, under one contract</h2>
-      <p class="section__lead">Pick a service to see the scope we deliver, the codes we work to and the documentation you receive.</p>
+      <h2>Everything a gas installation needs, under one roof</h2>
     </div>
 
     <div class="card-grid">
@@ -76,8 +174,8 @@
 <section class="section section--alt">
   <div class="wrap">
     <div class="section__head">
-      <p class="eyebrow">Why MGS</p>
-      <h2>Built right, tested properly, documented fully</h2>
+      <p class="eyebrow">Why Choose MGS</p>
+      <h2>Our strengths</h2>
     </div>
     <div class="feature-grid">
       {% for f in strengths %}
@@ -95,7 +193,7 @@
   <div class="wrap">
     <div class="section__head">
       <p class="eyebrow">Sectors we serve</p>
-      <h2>From a single kitchen bank to a full plant network</h2>
+      <h2>From commercial restaurants to industrial plants</h2>
     </div>
     <ul class="chip-grid">
       {% for s in sectors %}
@@ -110,12 +208,18 @@
     <div class="location-card">
       <h3>Registered Office</h3>
       <p>{{ company.office_address }}</p>
-      <a class="link" href="https://www.google.com/maps/search/?api=1&query={{ company.office_address|urlencode }}" target="_blank" rel="noopener">View on map →</a>
+      <div class="location-map">
+        <iframe src="{{ company.office_map_embed }}" title="Registered Office Map — Oxford Paradise, Sus, Pune" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+      <a class="link" href="{{ company.office_map_url }}" target="_blank" rel="noopener">View on Google Maps →</a>
     </div>
     <div class="location-card">
-      <h3>Works</h3>
+      <h3>Fabrication Works</h3>
       <p>{{ company.works_address }}</p>
-      <a class="link" href="https://www.google.com/maps/search/?api=1&query={{ company.works_address|urlencode }}" target="_blank" rel="noopener">View on map →</a>
+      <div class="location-map">
+        <iframe src="{{ company.works_map_embed }}" title="Fabrication Works Map — Near Ashta Liners, Islampur Road, Sangli" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+      <a class="link" href="{{ company.works_map_url }}" target="_blank" rel="noopener">View on Google Maps →</a>
     </div>
   </div>
 </section>

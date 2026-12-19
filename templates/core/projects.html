@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">Executed Projects · Western Maharashtra</p>
+    <h1>Gas-wise project portfolio</h1>
+    <p class="page-head__lead">
+      PNG pipelines, LPG gas banks, and Aerosol Butane systems executed across Pune, Kolhapur,
+      Kagal, Shiroli, Gokul Shirgaon, Nandani and Jaysingpur.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="project-groups">
+      {% for group in executed_projects %}
+      <div class="project-group">
+        <div class="project-group__head">
+          <span class="project-badge {{ group.badge_class }}">{{ group.icon }} {{ group.gas }}</span>
+          <h2>{{ group.full_name }}</h2>
+          <span class="project-group__count">{{ group.projects|length }} project{{ group.projects|length|pluralize }}</span>
+        </div>
+        <ul class="project-list">
+          {% for proj in group.projects %}
+          <li>
+            <div>
+              <strong>{{ proj.client }}</strong>
+              <span class="project-loc">📍 {{ proj.location }}</span>
+            </div>
+            <span class="project-scope">{{ proj.scope }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow">Site Photographs</p>
+      <h2>Installation gallery</h2>
+      <p class="section__lead">Real site photos of LPG gas banks, manifolds, vaporizers and second-stage gas trains.</p>
+    </div>
+    <div class="gallery-grid gallery-grid--lg">
+      {% for g in gallery %}
+      <figure class="gallery-card">
+        <div class="gallery-card__img">
+          <img src="{% static g.src %}" alt="{{ g.title }}" loading="lazy">
+        </div>
+        <figcaption>
+          <strong>{{ g.title }}</strong>
+          <span>{{ g.caption }}</span>
+        </figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

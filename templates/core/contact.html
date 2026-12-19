@@ -5,7 +5,7 @@
   <div class="wrap">
     <p class="eyebrow">Contact</p>
     <h1>Tell us about your requirement</h1>
-    <p class="page-head__lead">Site surveys, engineering and priced proposals across Maharashtra.</p>
+    <p class="page-head__lead">Direct communication with the owner — site surveys, engineering and priced proposals across Maharashtra.</p>
   </div>
 </section>
 
@@ -72,9 +72,9 @@
     <aside class="contact-info">
       <div class="info-card">
         <h3>Speak to us</h3>
-        <p class="info-card__person">{{ company.contact_person }}</p>
         <ul class="info-list">
           <li><span aria-hidden="true">☎</span> <a href="tel:{{ company.phone_link }}">{{ company.phone_display }}</a></li>
+          <li><span aria-hidden="true">📱</span> <a href="tel:{{ company.phone_secondary_link }}">{{ company.phone_secondary_display }}</a></li>
           <li><span aria-hidden="true">✉</span> <a href="mailto:{{ company.email }}">{{ company.email }}</a></li>
           <li><span aria-hidden="true">💬</span> <a href="https://wa.me/{{ company.whatsapp_link }}" target="_blank" rel="noopener">WhatsApp us</a></li>
         </ul>
@@ -83,21 +83,51 @@
       <div class="info-card">
         <h3>Registered Office</h3>
         <p>{{ company.office_address }}</p>
-        <a class="link" href="https://www.google.com/maps/search/?api=1&query={{ company.office_address|urlencode }}" target="_blank" rel="noopener">Open in Maps →</a>
+        <a class="link" href="{{ company.office_map_url }}" target="_blank" rel="noopener">Open in Google Maps →</a>
       </div>
 
       <div class="info-card">
-        <h3>Works</h3>
+        <h3>Fabrication Works</h3>
         <p>{{ company.works_address }}</p>
-        <a class="link" href="https://www.google.com/maps/search/?api=1&query={{ company.works_address|urlencode }}" target="_blank" rel="noopener">Open in Maps →</a>
+        <a class="link" href="{{ company.works_map_url }}" target="_blank" rel="noopener">Open in Google Maps →</a>
       </div>
 
       <div class="info-card info-card--reg">
         <h3>Registrations</h3>
-        <p>GSTIN: <strong>{{ company.gstin }}</strong><br>
-           Udyam: <strong>{{ company.udyam }}</strong></p>
+        <p>
+          GSTIN: <strong>{{ company.gstin }}</strong><br>
+          Udyam Aadhar (UAN): <strong>{{ company.udyam }}</strong><br>
+          Shop Act (SAL): <strong>{{ company.shop_act }}</strong>
+        </p>
       </div>
     </aside>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow">Our Locations</p>
+      <h2>Find us on the map</h2>
+    </div>
+    <div class="locations">
+      <div class="location-card">
+        <h3>Registered Office (Pune)</h3>
+        <p>{{ company.office_address }}</p>
+        <div class="location-map">
+          <iframe src="{{ company.office_map_embed }}" title="Registered Office Map — Oxford Paradise, Sus, Pune" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+        <a class="link" href="{{ company.office_map_url }}" target="_blank" rel="noopener">Open in Google Maps →</a>
+      </div>
+      <div class="location-card">
+        <h3>Fabrication Works (Sangli)</h3>
+        <p>{{ company.works_address }}</p>
+        <div class="location-map">
+          <iframe src="{{ company.works_map_embed }}" title="Fabrication Works Map — Near Ashta Liners, Islampur Road, Sangli" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+        <a class="link" href="{{ company.works_map_url }}" target="_blank" rel="noopener">Open in Google Maps →</a>
+      </div>
+    </div>
   </div>
 </section>
 {% endblock %}
